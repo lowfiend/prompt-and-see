@@ -4,6 +4,8 @@ description: 把當前 BDD 場景生成極簡 spec——行為照搬場景、技
 disable-model-invocation: true
 ---
 
+> 開始前先呼叫 Skill 工具載入 `skill-routing`（時機表），這段對話照它走。
+
 # to-spec — 場景 → 極簡 spec
 
 BDD 場景是行為的原始碼；spec 只補場景不管的事，小到不需要框架。本 skill 不管下游用什麼規格工具——RD 有自己跑順的工具，直接拿場景檔當他們流程的輸入即可，不需要本 skill（接縫紀律寫在 handoff 的 RD 提示：行為以場景檔為準，工具只准補技術節）。使用者呼叫就依當前場景生成，沒有前置條件。

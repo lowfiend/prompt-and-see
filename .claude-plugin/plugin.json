@@ -1,7 +1,7 @@
 {
   "name": "prompt-and-see",
-  "version": "0.7.1",
-  "description": "在 AI 動工之前，看見它要做的每一個行為：訪談 → 場景檔 → 行為地圖 → 免安裝靜態 MVP → 拆票 → 領票施工，外加六支施工紀律（模組化、介面、文字、圖像、可重現、根治）。",
+  "version": "0.8.0",
+  "description": "在 AI 動工之前，看見它要做的每一個行為：訪談 → 場景檔 → 行為地圖 → 免安裝靜態 MVP → 拆票 → 領票施工，外加查現況、糾正與時機表，以及七支施工紀律（模組化、介面、文字、圖像、可重現、根治、註解）。",
   "author": {
     "name": "Neyo Hsieh",
     "url": "https://github.com/lowfiend"
@@ -21,7 +21,10 @@
     "./skills/architecture-governance",
     "./skills/behavior-mapping",
     "./skills/build-it",
+    "./skills/comment-governance",
+    "./skills/correcting",
     "./skills/domain-language",
+    "./skills/grounding",
     "./skills/i18n-governance",
     "./skills/image-governance",
     "./skills/interviewing",
@@ -30,6 +33,7 @@
     "./skills/root-causing",
     "./skills/scenario-writing",
     "./skills/setup-prompt-and-see",
+    "./skills/skill-routing",
     "./skills/to-handoff",
     "./skills/to-mvp",
     "./skills/to-spec",

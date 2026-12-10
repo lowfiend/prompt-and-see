@@ -20,13 +20,13 @@ issue 要同時過兩關才會留著：
 
 ## 改 skill 的規矩
 
-以根目錄 `CLAUDE.md` 四條為準，用詞遵守 `CONTEXT.md`。改完驗證：
+以根目錄 `CLAUDE.md` 四條為準，用詞遵守 `GLOSSARY.md`。改完驗證：
 
 ```bash
 claude plugin validate .
 claude plugin marketplace add /絕對路徑/prompt-and-see    # 本機路徑當 marketplace
 claude plugin install prompt-and-see@prompt-and-see
-claude plugin details prompt-and-see@prompt-and-see      # 16 支 skill 都要在
+claude plugin details prompt-and-see@prompt-and-see      # 20 支 skill 都要在
 ```
 
 ## commit 與版本

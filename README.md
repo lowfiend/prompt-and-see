@@ -37,7 +37,7 @@
 > 「有效訂單」含不含退貨處理中？「使用者」指買家還是後台管理員？同一個詞每次討論重新吵一遍，AI 也跟著每次換一種講法。
 
 > [!TIP]
-> **解藥：`domain-language`**——詞的定義一拍板就寫進 `CONTEXT.md`（詞＋定義＋禁用詞），之後全專案的人、文件、AI 用同一套詞，用錯會被糾正。
+> **解藥：`domain-language`**——詞的定義一拍板就寫進 `GLOSSARY.md`（詞＋定義＋禁用詞），之後全專案的人、文件、AI 用同一套詞，用錯會被糾正。
 
 ---
 
@@ -57,7 +57,7 @@
 
 | skill | 做什麼 |
 |---|---|
-| `/setup-prompt-and-see` | 選填設定：場景資料夾、語言。沒跑也能用，各 skill 有預設值 |
+| `/setup-prompt-and-see` | 選填設定：先看專案，看不出來的才問（要照著做的來源在哪、讀到的行為要不要先寫成場景、來源對不上時誰優先），寫進 `behaviors/config.md`。沒跑也能用，各 skill 有預設值 |
 | `/map-it` | 從一句需求開始：WHY 輕訪談 → 展開成功／失敗／邊界場景 → 產 `.feature` → 畫地圖給你看；改既有需求也是它 |
 | `/to-mvp` | 照目前場景實作靜態 HTML MVP：有既有 MVP 就原地增量修改，沒有就建立；有設計參考（`behaviors/design/`）就依它的視覺規範；動手前先摘要、你同意才改 |
 | `/to-spec` | 把當前場景生成極簡 spec：行為照搬＋技術決定訪談補齊＋拆票＋不做什麼。RD 有自己跑順的規格工具就不需要它——直接拿場景檔當輸入 |
@@ -71,7 +71,10 @@
 | `interviewing` | 訪談紀律：一輪問完、附推薦答案、只問決定不問事實、查證派 sub-agent 不阻塞 |
 | `scenario-writing` | 場景紀律：中文 Gherkin、成功與合理的失敗／空狀態、跨需求界線、BDD 弱項聲明 |
 | `behavior-mapping` | 地圖紀律：畫面＝節點、失敗標紅、圖不比場景多；場景一改立刻重畫 |
-| `domain-language` | 領域語言紀律：讀寫 `CONTEXT.md` 詞彙表（詞＋定義＋Avoid），全專案用同一套詞 |
+| `domain-language` | 領域語言紀律：讀寫 `GLOSSARY.md` 詞彙表（詞＋定義＋Avoid），全專案用同一套詞 |
+| `skill-routing` | 時機表：碰到什麼情況載入哪一支紀律，不用逐次點名。主持 skill 開頭會載入；不走主持 skill、直接下指令時，在專案規則檔加一行讓每段對話都載入（`/setup-prompt-and-see` 會提議） |
+| `grounding` | 查現況紀律：回答既有的東西怎麼運作、照一份既有的東西來做、要說某個東西沒有或沒人用之前，先查、講明查的是哪一版；註解只是線索；讀到的行為先問是不是預期的 |
+| `correcting` | 糾正紀律：同一類的事被糾正第二次時，不只是記下來——問要不要讓它以後不用再提醒，依專案現有的東西提建議並講代價，由使用者決定 |
 
 **施工紀律**（模型自動呼叫——給施工端的通用紀律；與上游流程互相獨立，裝在產品 repo 就會在寫 code 時生效，宿主慣例永遠優先）
 
@@ -81,8 +84,9 @@
 | `ui-governance` | 語意元件優先（按後果判定）、有語意的視覺值走 token、重複模式先評估抽共用、只做行為所需的狀態、不遮內容、無障礙 |
 | `i18n-governance` | 使用者可見文字不寫死、key 結構化命名、同義複用、動態文字用具名佔位符 |
 | `image-governance` | 圖像資產命名結構化（含狀態變體）、共用／功能歸屬明確、路徑不散落——多資產或整批替換才集中 |
-| `reproducing` | 可重現紀律：任何「行為不對」的主張不分來源都是待校驗，跑出來、留紀錄才算問題；只修已重現的，修完同一把尺再量；每批 code 改完收尾前自己先找一輪 |
+| `reproducing` | 可重現紀律：任何「行為不對」的主張不分來源都是待校驗，跑出來、留紀錄才算問題；只修已重現的，修完同一把尺再量。收尾檢核：改動離開自己手上之前（請人操作、提交、交給另一個代理、回報完成），派一個沒有脈絡的審查者看過；請人操作和昂貴的驗證（上實機、長時間量測）排在審查的發現處理完之後 |
 | `root-causing` | 根治紀律：修在原因發生處、不在症狀顯現處；先說出被破壞的不變量才准修；workaround 只准以標註的診斷實驗或使用者明示接受（附根治待辦）的身分存在 |
+| `comment-governance` | 註解紀律：收尾檢核時由沒寫這段程式的審查者看 diff 裡的註解——不該留的、會因為別處改動而變錯的（與別處一致的宣稱、替暫時做法辯護、修改歷史），列出來附提議，由使用者決定 |
 
 ## behaviors/ 結構
 
@@ -142,8 +146,8 @@ skills 之間不自動串接——每站做完由**你**決定下一棒；skill 
 
 ## 致謝與引用
 
-- **[Matt Pocock — skills](https://github.com/mattpocock/skills)**（MIT）：本 repo 的結構哲學直接承自它——使用者呼叫／模型呼叫二分、小而可組合、setup 慣例、命名精神。`interviewing` 源自其 `grilling`，`domain-language` 是其 `domain-modeling` 的精簡化，`CONTEXT.md` 格式沿用其慣例；`to-spec` 的拆票紀律（垂直切片、Blocked by）與「不做什麼」節借鑑其 `to-tickets` 與 `to-spec`；`build-it` 的先紅後綠驗收借鑑其 `tdd`——要更完整的 TDD 紀律（反模式、mocking），可將其 `tdd` 直接裝進產品 repo 與本套合用；`reproducing` 只管「先重現才准修」、`root-causing` 只管「修在原因處」這兩條紀律，建重現迴路與假設驗證的完整方法論（失敗測試、二分、差異比對、可否證假設）同樣可直接裝其 `diagnosing-bugs` 合用。
-- **Eric Evans,《Domain-Driven Design》**：Ubiquitous Language——`CONTEXT.md` 詞彙表的理論根源。
+- **[Matt Pocock — skills](https://github.com/mattpocock/skills)**（MIT）：本 repo 的結構哲學直接承自它——使用者呼叫／模型呼叫二分、小而可組合、setup 慣例、命名精神。`interviewing` 源自其 `grilling`，`domain-language` 是其 `domain-modeling` 的精簡化，詞彙表格式沿用其 `CONTEXT.md` 慣例（本套改名為 `GLOSSARY.md`）；`to-spec` 的拆票紀律（垂直切片、Blocked by）與「不做什麼」節借鑑其 `to-tickets` 與 `to-spec`；`build-it` 的先紅後綠驗收借鑑其 `tdd`——要更完整的 TDD 紀律（反模式、mocking），可將其 `tdd` 直接裝進產品 repo 與本套合用；`reproducing` 只管「先重現才准修」、`root-causing` 只管「修在原因處」這兩條紀律，建重現迴路與假設驗證的完整方法論（失敗測試、二分、差異比對、可否證假設）同樣可直接裝其 `diagnosing-bugs` 合用。
+- **Eric Evans,《Domain-Driven Design》**：Ubiquitous Language——`GLOSSARY.md` 詞彙表的理論根源。
 - **Dan North**：BDD 與 Given/When/Then 的提出者。
 - **[Gherkin](https://cucumber.io/docs/gherkin/)（Cucumber 專案）**：場景檔格式。
 

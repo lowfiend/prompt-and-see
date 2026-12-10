@@ -20,7 +20,11 @@ issue 要同時過兩關才會留著：
 
 ## 改 skill 的規矩
 
-以根目錄 `CLAUDE.md` 四條為準，用詞遵守 `GLOSSARY.md`。改完驗證：
+以根目錄 `CLAUDE.md` 七條為準，用詞遵守 `GLOSSARY.md`。
+
+改了 skill 的內文或說明欄，先照 `CLAUDE.md` 的「加或改一句之前先跑過」跑過行為：在測試專案裝上改前、改後兩版（放進專案的 `.claude/skills/`，或用 `claude --plugin-dir <repo>` 只在單次測試載入），用會讓改動發揮作用的情境各跑幾次，比較代理實際做了什麼。
+
+結構的驗證：
 
 ```bash
 claude plugin validate .
